@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Core Palette ──────────────────────────────────────── */
+  --color-void: #000000;
+  --color-abyss: #050508;
+  --color-slate-deep: #0a0a0f;
+  --color-slate-mid: #111118;
+  --color-slate-surface: #16161f;
+  --color-slate-border: #1e1e2a;
+  --color-slate-hover: #252533;
+
+  /* ── Text ──────────────────────────────────────────────── */
+  --color-text-primary: #eeeef5;
+  --color-text-secondary: #a8a8c0;
+  --color-text-muted: #7a7a95;
+
+  /* ── Accents ───────────────────────────────────────────── */
+  --color-cyan-glow: #00e5ff;
+  --color-cyan-dim: #00a0b4;
+  --color-cyan-muted: #006070;
+  --color-crimson-glow: #ff1744;
+  --color-crimson-dim: #b71c1c;
+  --color-amber-glow: #ffab00;
+  --color-amber-dim: #b47a00;
+  --color-green-glow: #00e676;
+  --color-green-dim: #00994d;
+
+  /* ── Typography ────────────────────────────────────────── */
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Global Reset ──────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--color-void);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  height: 100dvh;
+  width: 100dvw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-abyss);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-hover);
+}
+
+/* ── Utility animations ─────────────────────────────────────── */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+/* ── Monaco overrides ───────────────────────────────────────── */
+.monaco-editor .margin {
+  background-color: var(--color-abyss) !important;
+}
+
+/* ── Selection ──────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(0, 229, 255, 0.15);
+  color: var(--color-cyan-glow);
+}
